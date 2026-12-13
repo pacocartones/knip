@@ -3,7 +3,8 @@
   "collection": "@nestjs/schematics",
   "sourceRoot": "src",
   "compilerOptions": {
-    "deleteOutDir": true
+    "deleteOutDir": true,
+    "webpackConfigPath": "webpack.base.js"
   },
   "projects": {
     "admin": {
@@ -15,7 +16,15 @@
     "api": {
       "type": "application",
       "root": "apps/api",
-      "sourceRoot": "apps/api/src"
+      "sourceRoot": "apps/api/src",
+      "compilerOptions": {
+        "builder": {
+          "type": "rspack",
+          "options": {
+            "configPath": "apps/api/rspack.js"
+          }
+        }
+      }
     },
     "shared": {
       "type": "library",

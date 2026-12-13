@@ -1,4 +1,10 @@
+export type CompilerOptions = {
+  builder?: string | { type: string; options?: { configPath?: string } };
+  webpackConfigPath?: string;
+};
+
 type NestProject = {
+  compilerOptions?: CompilerOptions;
   type?: string;
   entryFile?: string;
   sourceRoot?: string;
@@ -6,6 +12,7 @@ type NestProject = {
 
 export type NestConfig = {
   collection?: string;
+  compilerOptions?: CompilerOptions;
   entryFile?: string;
   projects?: Record<string, NestProject>;
 };

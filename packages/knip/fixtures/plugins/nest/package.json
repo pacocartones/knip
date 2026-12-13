@@ -1,7 +1,9 @@
 {
   "name": "@plugins/nest",
   "scripts": {
-    "start": "nest start"
+    "start": "nest start",
+    "start:dev": "nest build --webpack --webpackPath webpack-hmr.config.js --watch",
+    "build:worker": "nest build worker --rspackPath rspack.worker.config.js"
   },
   "dependencies": {
     "@nestjs/common": "*",
@@ -11,7 +13,9 @@
     "@nestjs/cli": "*",
     "@nestjs/schematics": "*",
     "@nestjs/testing": "*",
+    "run-script-webpack-plugin": "*",
     "supertest": "*",
-    "ts-jest": "*"
+    "ts-jest": "*",
+    "webpack-node-externals": "*"
   }
 }
