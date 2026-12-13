@@ -13,7 +13,7 @@ const enablers = [/^@nestjs\/.*/];
 
 const config = ['nest-cli.json', '.nestcli.json', '.nest-cli.json', 'nest.json'];
 
-const bundlers = ['webpack', 'rspack'];
+const bundlers = ['webpack'];
 
 const getBundlerConfigs = ({ builder, webpackConfigPath }: CompilerOptions = {}) =>
   typeof builder === 'object' && bundlers.includes(builder.type)
@@ -36,7 +36,7 @@ const resolveConfig: ResolveConfig<NestConfig> = async (config, options) => {
 };
 
 const args: Args = {
-  resolve: ['webpackPath', 'rspackPath'],
+  resolve: ['rspackPath'],
 };
 
 const plugin: Plugin = {
